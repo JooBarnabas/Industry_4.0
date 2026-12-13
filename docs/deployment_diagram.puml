@@ -1,0 +1,35 @@
+@startuml
+title Gyártósor-szimuláció — UML telepítési diagram
+skinparam componentStyle uml2
+
+node "Windows számítógép" {
+  node "Python-folyamat: run_experiments.py" as SimProcess {
+    artifact "model.py + SimPy" as Model
+    artifact "mqtt_transport.py + Paho" as Pub
+  }
+
+  node "Mosquitto broker" as BrokerNode {
+    component "MQTT listener\n127.0.0.1:1883" as Listener
+  }
+
+  node "Python-folyamat: subscriber.py" as SubProcess {
+    artifact "MQTT kliens + eseménysor" as Sub
+    database "logs/mqtt_events.jsonl" as Jsonl
+  }
+
+  node "Elemzési folyamatok" as Analysis {
+    artifact "analyze_events.py" as Analyzer
+    artifact "plot_results.py" as Plotter
+    database "analysis/*.csv" as Tables
+    artifact "analysis/*.png" as Charts
+  }
+}
+
+Pub --> Listener : MQTT / QoS 1\nipar4/gyartosor/events
+Listener --> Sub : MQTT PUBLISH
+Sub --> Jsonl : események soros naplózása
+Jsonl --> Analyzer : teljes futások feldolgozása
+Analyzer --> Tables : mutatók
+Tables --> Plotter
+Plotter --> Charts
+@enduml

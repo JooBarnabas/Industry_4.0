@@ -1,0 +1,55 @@
+@startuml
+title Gyártósor-szimuláció — UML komponensdiagram
+left to right direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+
+actor "Mérnök / kezelő" as Human
+
+package "Szimulációs futtatás" {
+  artifact "config.json\nérkezés, gépidők, pufferméretek" as Config
+  component "Gyártósor-modell\nSimPy: M1 → B1 → M2 → B2 → M3" as Line
+  component "Virtuális mérőfunkció\ngépállapot + puffer-delta" as Sensor
+  component "MQTT publikáló\nPaho, QoS 1" as Publisher
+
+  Config --> Line : futási paraméterek
+  Line --> Sensor : modellállapot-változás
+  Sensor --> Publisher : strukturált esemény
+}
+
+package "Lokális adatút és kiértékelés" {
+  node "Mosquitto broker\n127.0.0.1:1883" as Broker
+  component "Feliratkozó\nsubscriber.py" as Subscriber
+  artifact "JSON Lines napló\nlogs/mqtt_events.jsonl" as Log
+  component "Eseményelemző\nanalyze_events.py" as Analyzer
+  artifact "CSV mutatók" as CSV
+  component "Diagramkészítő\nplot_results.py" as Plotter
+  artifact "PNG eredményábrák" as PNG
+
+  Broker --> Subscriber : MQTT PUBLISH
+  Subscriber --> Log : JSONL-be naplóz
+  Log --> Analyzer : napló feldolgozása
+  Analyzer --> CSV : mutatótáblák
+  CSV --> Plotter : összehasonlítás
+  Plotter --> PNG : ábrák
+}
+
+Publisher --> Broker : MQTT PUBLISH\nQoS 1, ipar4/gyartosor/events
+Human --> Config : beállítja a következő futást
+Human --> CSV : értelmezi a teljesítményt
+Human --> PNG : értelmezi a trendeket
+
+note bottom of Sensor
+Jelentés:
+- machine_state_changed: STARVED / WORKING / BLOCKED
+- buffer_occupancy_changed: buffer_id, delta, capacity
+- part_arrived / processing_* / part_transferred / part_exited
+A szimulációs idő percben értendő.
+end note
+
+note bottom of Human
+Nincs automatikus beavatkozás.
+A mérnök az eredmény alapján dönt
+a következő konfigurációról.
+end note
+@enduml
