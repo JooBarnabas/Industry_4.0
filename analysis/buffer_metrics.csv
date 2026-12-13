@@ -1,0 +1,13 @@
+﻿run_id,scenario_id,repetition,buffer_id,capacity,measurement_start_min,measurement_duration_min,average_occupancy,average_fill_ratio,maximum_occupancy,final_occupancy
+1efd34e607ca,stable,1,B1,2,60.0,240.0,0.0,0.0,0,0
+1efd34e607ca,stable,1,B2,2,60.0,240.0,0.0,0.0,0,0
+832dcf140f75,overloaded,1,B1,2,60.0,240.0,2.0,1.0,2,2
+832dcf140f75,overloaded,1,B2,2,60.0,240.0,0.0,0.0,0,0
+a0ddca2983ab,overloaded,1,B1,1,60.0,240.0,1.0,1.0,1,1
+a0ddca2983ab,overloaded,1,B2,1,60.0,240.0,0.0,0.0,0,0
+a2e1d4a8cda9,stable,1,B1,1,60.0,240.0,0.0,0.0,0,0
+a2e1d4a8cda9,stable,1,B2,1,60.0,240.0,0.0,0.0,0,0
+b5ce7df14ecb,stable,1,B1,4,60.0,240.0,0.0,0.0,0,0
+b5ce7df14ecb,stable,1,B2,4,60.0,240.0,0.0,0.0,0,0
+d82060cca5b7,overloaded,1,B1,4,60.0,240.0,3.945833,0.986458,4,4
+d82060cca5b7,overloaded,1,B2,4,60.0,240.0,0.0,0.0,0,0

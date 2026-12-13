@@ -1,0 +1,7 @@
+﻿scenario_id,buffer_capacity_each,arrival_interval_min,machine_processing_times_min,measurement_start_min,measurement_duration_min,run_count,mean_throughput_parts_per_min,mean_flow_time_min,mean_average_wip,mean_little_law_estimated_wip,mean_wip_minus_little_law_estimate
+overloaded,1,4.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",60.0,240.0,1,0.2,45.5,11.4,9.1,2.3
+overloaded,2,4.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",60.0,240.0,1,0.2,45.5,11.4,9.1,2.3
+overloaded,4,4.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",60.0,240.0,1,0.2,45.5,11.4,9.1,2.3
+stable,1,6.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",60.0,240.0,1,0.166667,12.0,2.0,2.0,0.0
+stable,2,6.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",60.0,240.0,1,0.166667,12.0,2.0,2.0,0.0
+stable,4,6.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",60.0,240.0,1,0.166667,12.0,2.0,2.0,0.0

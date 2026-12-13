@@ -1,0 +1,7 @@
+﻿run_id,scenario_id,repetition,buffer_capacity_each,arrival_interval_min,measurement_start_min,measurement_duration_min,machine_processing_times_min,simulation_horizon_min,arrivals,arrivals_in_measurement_window,completed_parts,completed_in_measurement_window,unfinished_at_horizon,throughput_parts_per_min,mean_flow_time_min,average_wip,little_law_estimated_wip,wip_minus_little_law_estimate,duplicate_mqtt_events_removed
+1efd34e607ca,stable,1,2,6.0,60.0,240.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",300.0,50,40,48,40,2,0.166667,12.0,2.0,2.0,0.0,0
+832dcf140f75,overloaded,1,2,4.0,60.0,240.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",300.0,75,60,58,48,17,0.2,45.5,11.4,9.1,2.3,0
+a0ddca2983ab,overloaded,1,1,4.0,60.0,240.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",300.0,75,60,58,48,17,0.2,45.5,11.4,9.1,2.3,0
+a2e1d4a8cda9,stable,1,1,6.0,60.0,240.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",300.0,50,40,48,40,2,0.166667,12.0,2.0,2.0,0.0,0
+b5ce7df14ecb,stable,1,4,6.0,60.0,240.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",300.0,50,40,48,40,2,0.166667,12.0,2.0,2.0,0.0,0
+d82060cca5b7,overloaded,1,4,4.0,60.0,240.0,"{""M1"": 3.0, ""M2"": 5.0, ""M3"": 4.0}",300.0,75,60,58,48,17,0.2,45.5,11.4,9.1,2.3,0

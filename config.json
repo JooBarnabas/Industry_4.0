@@ -1,0 +1,51 @@
+{
+  "time_unit": "min",
+  "simulation_horizon": 60.0,
+  "warmup_time_min": 0.0,
+  "arrival_interval": 4.0,
+  "first_arrival_at_zero": true,
+  "input_queue_capacity": null,
+  "intermediate_buffer_capacity": 2,
+  "mqtt": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 1883,
+    "keepalive_seconds": 30,
+    "connect_timeout_seconds": 8,
+    "publish_timeout_seconds": 20,
+    "qos": 1,
+    "client_id": "ipar4-line-simulator",
+    "topic": "ipar4/gyartosor/events",
+    "log_file": "logs/mqtt_events.jsonl"
+  },
+  "experiment": {
+    "buffer_capacities": [1, 2, 4],
+    "repetitions": 1,
+    "simulation_horizon": 300.0,
+    "warmup_time_min": 60.0,
+    "arrival_scenarios": [
+      {
+        "scenario_id": "stable",
+        "arrival_interval": 6.0
+      },
+      {
+        "scenario_id": "overloaded",
+        "arrival_interval": 4.0
+      }
+    ]
+  },
+  "machines": [
+    {
+      "id": "M1",
+      "processing_time": 3.0
+    },
+    {
+      "id": "M2",
+      "processing_time": 5.0
+    },
+    {
+      "id": "M3",
+      "processing_time": 4.0
+    }
+  ]
+}
